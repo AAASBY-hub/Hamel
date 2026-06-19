@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO META ===== -->
+<title>حاسبة أسابيع الحمل | كم أسبوع حملي؟ احسبي عمر الجنين بالأسابيع والأيام</title>
+<meta name="description" content="احسبي عمر جنينك بالأسابيع والأيام والشهور بدقة. حاسبة أسابيع الحمل المجانية تحدد في أي ثلث أنتِ وما توقعاتك لكل أسبوع. كم أسبوع حملي؟">
+<meta name="keywords" content="حاسبة أسابيع الحمل, كم أسبوع حملي, عمر الجنين بالأسابيع, حساب الحمل بالأسابيع, كم شهر حملي, أسابيع الحمل, الأسبوع الكم في حملي, حاسبة عمر الجنين, how many weeks pregnant, pregnancy weeks calculator, weeks pregnant calculator arabic, عدد أسابيع الحمل, حمل الشهر الكم">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoursite.com/weeks.html">
+<meta property="og:title" content="حاسبة أسابيع الحمل - كم أسبوع حملي؟">
+<meta property="og:description" content="اعرفي عمر جنينك بالأسابيع والأيام والشهور بضغطة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rose:#E8637A;--rose-light:#FDEEF1;--rose-mid:#F5A8B5;
+  --plum:#6B3D52;--plum-dark:#4A2538;
+  --sand:#FDF8F5;--white:#FFFFFF;
+  --text:#2D1B24;--muted:#9B7A86;--border:#F0DCE2;
+  --teal:#0D9488;--teal-light:#F0FDFA;
+  --radius-sm:12px;--radius-md:20px;--radius-lg:32px;
+  --shadow-soft:0 4px 24px rgba(107,61,82,0.08);
+  --shadow-card:0 8px 40px rgba(107,61,82,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;line-height:1.6;}
+.page{max-width:780px;margin:0 auto;padding:0 16px 80px;}
+
+.header{text-align:center;padding:40px 0 28px;}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-light);color:var(--teal);font-size:13px;font-weight:700;padding:6px 16px;border-radius:100px;margin-bottom:18px;}
+.header h1{font-size:clamp(26px,5.5vw,40px);font-weight:800;color:var(--plum-dark);line-height:1.2;margin-bottom:10px;}
+.header h1 em{font-style:normal;color:var(--rose);}
+.header p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto;}
+
+/* BIG NUMBER RESULT */
+.big-result{background:linear-gradient(135deg,var(--plum) 0%,var(--plum-dark) 100%);border-radius:var(--radius-lg);padding:36px;margin-bottom:24px;display:none;text-align:center;animation:slideDown 0.4s ease;position:relative;overflow:hidden;}
+.big-result::before{content:'';position:absolute;top:-50px;left:-50px;width:200px;height:200px;background:rgba(255,255,255,0.03);border-radius:50%;}
+.big-result::after{content:'';position:absolute;bottom:-60px;right:-30px;width:240px;height:240px;background:rgba(232,99,122,0.08);border-radius:50%;}
+.big-result.show{display:block;}
+.big-result-inner{position:relative;z-index:1;}
+.big-weeks{font-size:clamp(64px,15vw,100px);font-weight:800;color:white;line-height:1;display:block;animation:countUp 0.5s ease;}
+.big-weeks-label{color:var(--rose-mid);font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.big-plus-days{color:rgba(255,255,255,0.6);font-size:18px;margin-bottom:28px;}
+
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.rg-item{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:14px;text-align:center;}
+.rg-num{color:white;font-size:20px;font-weight:800;display:block;line-height:1;}
+.rg-label{color:rgba(255,255,255,0.5);font-size:10px;margin-top:4px;}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:16px;}
+.progress-row{display:flex;justify-content:space-between;color:rgba(255,255,255,0.5);font-size:11px;margin-bottom:6px;}
+.progress-track{height:10px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--rose-mid));border-radius:100px;transition:width 1s cubic-bezier(.4,0,.2,1);width:0%;}
+
+/* TRIMESTER BADGE */
+.trim-badge{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:white;padding:10px 20px;border-radius:100px;font-size:14px;font-weight:700;}
+
+/* WHAT TO EXPECT */
+.expect-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);padding:18px;text-align:right;margin-top:20px;}
+.expect-title{color:rgba(255,255,255,0.5);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.expect-text{color:rgba(255,255,255,0.85);font-size:14px;line-height:1.6;}
+
+/* CALC */
+.calc-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:32px;margin-bottom:24px;border:1px solid var(--border);}
+.card-title{font-size:17px;font-weight:700;color:var(--plum-dark);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.card-title-icon{width:34px;height:34px;background:var(--rose-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.method-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--rose-light);padding:6px;border-radius:var(--radius-sm);margin-bottom:24px;}
+.method-tab{padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;color:var(--muted);border:none;background:transparent;transition:all 0.2s;}
+.method-tab.active{background:white;color:var(--plum);box-shadow:var(--shadow-soft);}
+.method-panel{display:none;}
+.method-panel.active{display:block;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:14px;font-weight:600;color:var(--plum);margin-bottom:7px;}
+.form-hint{font-size:12px;color:var(--muted);font-weight:400;margin-right:4px;}
+.form-input{width:100%;padding:13px 15px;border:2px solid var(--border);border-radius:var(--radius-sm);font-family:'Tajawal',sans-serif;font-size:16px;color:var(--text);background:var(--sand);transition:all 0.2s;outline:none;}
+.form-input:focus{border-color:var(--rose);background:white;box-shadow:0 0 0 4px rgba(232,99,122,0.08);}
+.calc-btn{width:100%;padding:17px;background:linear-gradient(135deg,var(--rose) 0%,#D44D65 100%);color:white;border:none;border-radius:var(--radius-md);font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(232,99,122,0.35);margin-top:6px;}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,99,122,0.4);}
+
+/* WEEK REFERENCE */
+.ref-card{background:white;border-radius:var(--radius-lg);padding:28px;margin-bottom:24px;border:1px solid var(--border);}
+.ref-card h2{font-size:18px;font-weight:700;color:var(--plum-dark);margin-bottom:16px;}
+.month-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.month-block{border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;transition:all 0.15s;cursor:default;}
+.month-block:hover{border-color:var(--rose);background:var(--rose-light);}
+.month-num{font-size:11px;font-weight:700;color:var(--rose);letter-spacing:1px;margin-bottom:4px;}
+.month-weeks{font-size:15px;font-weight:700;color:var(--plum-dark);}
+.month-label{font-size:12px;color:var(--muted);}
+
+/* INFO */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.info-card{background:white;border-radius:var(--radius-md);padding:18px;border:1px solid var(--border);box-shadow:var(--shadow-soft);}
+.info-card-icon{font-size:26px;margin-bottom:8px;display:block;}
+.info-card h3{font-size:14px;font-weight:700;color:var(--plum-dark);margin-bottom:5px;}
+.info-card p{font-size:13px;color:var(--muted);line-height:1.5;}
+.faq-section{margin-bottom:24px;}
+.faq-title{font-size:20px;font-weight:700;color:var(--plum-dark);margin-bottom:14px;}
+.faq-item{background:white;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden;}
+.faq-question{width:100%;padding:16px 18px;text-align:right;background:none;border:none;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background 0.2s;}
+.faq-question:hover{background:var(--sand);}
+.faq-icon{width:22px;height:22px;background:var(--rose-light);color:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;transition:transform 0.2s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+.faq-item.open .faq-answer{max-height:300px;}
+.faq-answer-inner{padding:0 18px 16px;font-size:13px;color:var(--muted);line-height:1.7;}
+.disclaimer{background:#FFF8E7;border:1px solid #FFD98E;border-radius:var(--radius-sm);padding:13px 16px;font-size:13px;color:#7A5C00;margin-bottom:22px;display:flex;gap:8px;line-height:1.6;}
+.ad-slot{background:white;border:2px dashed var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;color:var(--muted);font-size:12px;margin-bottom:22px;min-height:90px;display:flex;align-items:center;justify-content:center;}
+.footer{text-align:center;padding:28px 0 0;border-top:1px solid var(--border);}
+.footer p{color:var(--muted);font-size:13px;}
+.seo-content{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;background:white;border-radius:var(--radius-md);padding:24px;border:1px solid var(--border);}
+.seo-content h2{font-size:17px;font-weight:700;color:var(--plum-dark);margin-bottom:10px;}
+.seo-content p{margin-bottom:10px;}
+
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes countUp{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+@media(max-width:600px){
+  .calc-card{padding:22px 18px;}
+  .result-grid{grid-template-columns:1fr 1fr;}
+  .month-blocks{grid-template-columns:1fr 1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .method-tabs{grid-template-columns:1fr;}
+}
+</style>
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"حاسبة أسابيع الحمل",
+  "description":"احسبي عمر جنينك بالأسابيع والأيام والشهور",
+  "url":"https://yoursite.com/weeks.html",
+  "applicationCategory":"HealthApplication",
+  "inLanguage":"ar",
+  "offers":{"@type":"Offer","price":"0"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"كيف أحسب عدد أسابيع حملي؟","acceptedAnswer":{"@type":"Answer","text":"تُحسب أسابيع الحمل من أول يوم في آخر دورة شهرية حتى اليوم الحالي. مثلاً: إذا كانت آخر دورتك قبل 70 يوماً فأنتِ في الأسبوع العاشر (70 ÷ 7)."}},
+    {"@type":"Question","name":"ما الفرق بين أسابيع الحمل والشهور؟","acceptedAnswer":{"@type":"Answer","text":"الحمل 40 أسبوعاً أي 9 أشهر وأسبوع تقريباً. كل شهر = 4.3 أسبوع. الأطباء يفضلون التعامل بالأسابيع لأنها أدق."}},
+    {"@type":"Question","name":"ما هو حمل الخطر قبل الأسبوع كم؟","acceptedAnswer":{"@type":"Answer","text":"الولادة المبكرة تُعرَّف طبياً بأنها قبل الأسبوع 37. الولادة قبل الأسبوع 28 تُعدّ مبكرة جداً وتستدعي رعاية مكثفة."}},
+    {"@type":"Question","name":"هل يمكن أن يختلف عمر الجنين بالسونار عن الحسابات؟","acceptedAnswer":{"@type":"Answer","text":"نعم، قد يختلف بفارق أسبوع إلى أسبوعين وهذا طبيعي تماماً. السونار الأول قبل الأسبوع 14 يُعطي أدق تقدير لعمر الجنين."}}
+  ]
+}
+</script>
+</head>
+
+<body>
+<script src="nav.js"></script>
+<div class="page">
+
+  <header class="header">
+    <div class="header-badge"><span>📊</span> حساب أسابيع الحمل</div>
+    <h1><em>كم أسبوع</em><br>أنتِ الآن؟</h1>
+    <p>احسبي عمر جنينك بالأسابيع والأيام والشهور واعرفي في أي مرحلة من رحلتك</p>
+  </header>
+
+  <div class="ad-slot"><!-- AdSense: ad-top --></div>
+
+  <!-- RESULT -->
+  <div class="big-result" id="big-result">
+    <div class="big-result-inner">
+      <div class="big-weeks-label">أنتِ الآن في</div>
+      <span class="big-weeks" id="big-weeks-num">20</span>
+      <div class="big-plus-days" id="big-days-extra">+ 0 أيام</div>
+
+      <div class="result-grid">
+        <div class="rg-item"><span class="rg-num" id="rg-days">—</span><div class="rg-label">إجمالي الأيام</div></div>
+        <div class="rg-item"><span class="rg-num" id="rg-months">—</span><div class="rg-label">الشهر</div></div>
+        <div class="rg-item"><span class="rg-num" id="rg-remaining">—</span><div class="rg-label">أسابيع متبقية</div></div>
+        <div class="rg-item"><span class="rg-num" id="rg-pct">—</span><div class="rg-label">مضى من الحمل</div></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-row"><span>الأسبوع 1</span><span id="prog-pct-label">0%</span><span>الأسبوع 40</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:16px;">
+        <span class="trim-badge" id="trim-badge">🌱 الثلث الأول</span>
+      </div>
+
+      <div class="expect-card">
+        <div class="expect-title">ماذا يحدث هذا الأسبوع؟</div>
+        <div class="expect-text" id="expect-text">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALC -->
+  <div class="calc-card">
+    <div class="card-title"><div class="card-title-icon">📊</div> احسبي أسابيع حملك</div>
+    <div class="method-tabs">
+      <button class="method-tab active" onclick="switchMethod('lmp')">آخر دورة</button>
+      <button class="method-tab" onclick="switchMethod('due')">موعد الولادة</button>
+      <button class="method-tab" onclick="switchMethod('weeks')">أدخلي الأسابيع</button>
+    </div>
+
+    <div class="method-panel active" id="panel-lmp">
+      <div class="form-group">
+        <label class="form-label" for="lmp-input">تاريخ أول يوم في آخر دورة شهرية</label>
+        <input type="date" id="lmp-input" class="form-input">
+      </div>
+    </div>
+
+    <div class="method-panel" id="panel-due">
+      <div class="form-group">
+        <label class="form-label" for="due-input">موعد الولادة المتوقع <span class="form-hint">من السونار أو الحاسبة</span></label>
+        <input type="date" id="due-input" class="form-input">
+      </div>
+    </div>
+
+    <div class="method-panel" id="panel-weeks">
+      <div class="form-group">
+        <label class="form-label" for="w-input">عدد الأسابيع <span class="form-hint">كما قاله السونار</span></label>
+        <input type="number" id="w-input" class="form-input" placeholder="مثال: 22" min="1" max="42">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="d-input">+ الأيام <span class="form-hint">اختياري</span></label>
+        <input type="number" id="d-input" class="form-input" placeholder="0-6" min="0" max="6">
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateWeeks()">📊 احسبي الآن</button>
+  </div>
+
+  <div class="ad-slot"><!-- AdSense: ad-middle --></div>
+
+  <!-- MONTH REFERENCE -->
+  <div class="ref-card">
+    <h2>أسابيع الحمل بالشهور — جدول المرجع</h2>
+    <div class="month-blocks">
+      <div class="month-block"><div class="month-num">الشهر 1</div><div class="month-weeks">أ.1 — أ.4</div><div class="month-label">الثلث الأول</div></div>
+      <div class="month-block"><div class="month-num">الشهر 2</div><div class="month-weeks">أ.5 — أ.8</div><div class="month-label">الثلث الأول</div></div>
+      <div class="month-block"><div class="month-num">الشهر 3</div><div class="month-weeks">أ.9 — أ.13</div><div class="month-label">الثلث الأول</div></div>
+      <div class="month-block"><div class="month-num">الشهر 4</div><div class="month-weeks">أ.14 — أ.17</div><div class="month-label">الثلث الثاني</div></div>
+      <div class="month-block"><div class="month-num">الشهر 5</div><div class="month-weeks">أ.18 — أ.21</div><div class="month-label">الثلث الثاني</div></div>
+      <div class="month-block"><div class="month-num">الشهر 6</div><div class="month-weeks">أ.22 — أ.26</div><div class="month-label">الثلث الثاني</div></div>
+      <div class="month-block"><div class="month-num">الشهر 7</div><div class="month-weeks">أ.27 — أ.30</div><div class="month-label">الثلث الثالث</div></div>
+      <div class="month-block"><div class="month-num">الشهر 8</div><div class="month-weeks">أ.31 — أ.35</div><div class="month-label">الثلث الثالث</div></div>
+      <div class="month-block"><div class="month-num">الشهر 9</div><div class="month-weeks">أ.36 — أ.40</div><div class="month-label">الثلث الثالث</div></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-grid">
+    <div class="info-card"><span class="info-card-icon">🗓️</span><h3>لماذا الأسابيع؟</h3><p>الأطباء يعتمدون الأسابيع لأنها أدق من الشهور في متابعة نمو الجنين ومواعيد الفحوصات.</p></div>
+    <div class="info-card"><span class="info-card-icon">📱</span><h3>سونار مختلف؟</h3><p>إذا أعطاك السونار عمراً مختلفاً فهو الأدق. الأطباء يعتمدون السونار الأول قبل الأسبوع 14.</p></div>
+    <div class="info-card"><span class="info-card-icon">⚠️</span><h3>الولادة المبكرة</h3><p>ما قبل الأسبوع 37 يُعدّ مبكراً. الأسابيع 37-42 هي نافذة الولادة الطبيعية.</p></div>
+    <div class="info-card"><span class="info-card-icon">🔄</span><h3>دورة غير منتظمة؟</h3><p>استخدمي طريقة موعد الولادة إذا كانت دورتك غير منتظمة للحصول على نتيجة أدق.</p></div>
+  </div>
+
+  <div class="seo-content">
+    <h2>كيف أعرف كم أسبوع حملي بالضبط؟</h2>
+    <p>تُحسب أسابيع الحمل من أول يوم في آخر دورة شهرية. إذا كانت دورتك منذ 10 أسابيع فأنتِ في الأسبوع العاشر. الحمل الكامل 40 أسبوعاً أي 280 يوماً. يمكنك أيضاً حساب الأسابيع من موعد الولادة المتوقع: إذا كان موعد الولادة بعد 20 أسبوعاً فأنتِ في الأسبوع العشرين.</p>
+    <h2>الفرق بين أسابيع الحمل والشهور الميلادية</h2>
+    <p>الشهر الميلادي يساوي 4.3 أسبوع تقريباً، لذا لا تنقسم أسابيع الحمل بالتساوي على الأشهر. الشهر التاسع يمتد من الأسبوع 36 حتى 40. الأطباء يستخدمون الأسابيع دائماً لأن فحوصات الحمل المحددة (سونار النصف، سكر الحمل، فحص GBS) مرتبطة بأسابيع بعينها لا بشهور.</p>
+  </div>
+
+  <div class="disclaimer">
+    <span>⚠️</span>
+    <span>هذه الحاسبة للاسترشاد فقط. تحديد عمر الجنين الدقيق يتم عبر السونار الطبي. استشيري طبيبك لمتابعة حملك.</span>
+  </div>
+
+  <div class="faq-section">
+    <h2 class="faq-title">أسئلة شائعة عن أسابيع الحمل</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">كيف أحسب عدد أسابيع حملي من تاريخ الدورة؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">اطرحي تاريخ أول يوم في آخر دورة شهرية من تاريخ اليوم واقسمي على 7. مثال: 75 يوماً ÷ 7 = 10 أسابيع و5 أيام. هذه الحاسبة تفعل الأمر تلقائياً.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">الشهر الكم يعادل الأسبوع 28؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">الأسبوع 28 يقع في بداية الشهر السابع من الحمل وبداية الثلث الثالث. في هذه المرحلة يبلغ وزن الجنين حوالي كيلوجرام.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">هل يختلف عمر الجنين في السونار عن الحسابات؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">نعم، فرق أسبوع أو أسبوعين شائع جداً وطبيعي. إذا كان الفرق أكثر من أسبوعين فقد يغير الطبيب الموعد المتوقع بناءً على السونار.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">ما هو الأسبوع الذي يصبح فيه الجنين آمناً للولادة؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">الأسبوع 34 يُعدّ خطاً فاصلاً حيث تكون نسب النجاة مرتفعة جداً. الأسبوع 37 هو بداية الحمل الكامل. الأسابيع 39-40 هي الأمثل للنمو الكامل.</div></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>حاسبة أسابيع الحمل — أداة مجانية للاسترشاد الصحي</p>
+    <p style="margin-top:4px;font-size:12px;">© 2024 · جميع الحقوق محفوظة</p>
+  </footer>
+</div>
+
+<script>
+const weekExpectations = {
+  1:'البويضة تُخصَّب وتبدأ رحلتها نحو الرحم.',2:'الجنين في حجم خلية وينقسم بسرعة.',3:'الجنين ينغرس في جدار الرحم.',4:'قد تلاحظين تأخر الدورة — وقت إجراء اختبار الحمل!',
+  5:'يبدأ تكوّن القلب والدماغ والحبل الشوكي.',6:'يبدأ قلب الجنين في النبض ويمكن رؤيته بالسونار.',7:'تظهر براعم الذراعين والساقين.',8:'الجنين بحجم فاصوليا ويتحرك لكنك لا تشعرين بعد.',
+  9:'تتشكل أصابع اليدين والقدمين.',10:'اكتمل هيكل الجنين ويبدأ مرحلة النمو.',11:'يمكن سماع دقات القلب بوضوح.',12:'يمكن الكشف عن بعض العيوب الخلقية بالسونار.',
+  13:'نهاية الثلث الأول — ينخفض خطر الإجهاض.',14:'قد تشعرين بتحسن الغثيان وبداية الشهية.',15:'الجنين يبصم أصابعه — بصمة فريدة لا مثيل لها.',16:'قد تشعرين بأول حركة خفيفة (اللفّ).',
+  17:'الجنين يسمع صوتك وصوت ضربات قلبك.',18:'وقت السونار التشريحي — فحص مهم للتشوهات.',19:'الجنين يغطي جلده طبقة بيضاء واقية (Vernix).',20:'منتصف الحمل! وزن الجنين 300 جرام.',
+  21:'الجنين يبتلع السائل الأمنيوسي لتطوير جهاز الهضم.',22:'حاسة اللمس تتطور والجنين يلمس وجهه.',23:'ينمو الشعر والحاجبان والرموش.',24:'الجنين يصبح قادراً على البقاء خارج الرحم بدعم طبي.',
+  25:'الجنين يستجيب للأصوات العالية بالحركة.',26:'يفتح الجنين عينيه لأول مرة.',27:'نهاية الثلث الثاني — الدماغ ينمو بسرعة كبيرة.',28:'الجنين يحلم! موجات دماغية للنوم الـ REM.',
+  29:'تبدأ مرحلة اكتساب الوزن السريع (200-250 جم/أسبوع).',30:'الجنين ممتلئ وجلده أقل تجعداً.',31:'يتمرن الجنين على التنفس بتحريك الصدر.',32:'الجنين في وضع الرأس لأسفل في معظم الحالات.',
+  33:'الرئتان شبه مكتملة ويمكن التنفس بدعم طبي.',34:'الحمل شبه آمن للولادة المبكرة.',35:'الكلى اكتملت والرئتان يُنهيان نضجهما.',36:'الرأس قد نزل نحو الحوض (الانخراط).',
+  37:'حمل كامل! الجنين جاهز للولادة.',38:'الجنين ينتج هرمون الولادة ويهيئ جسمك.',39:'أي يوم الآن! الجنين يفرز هرمون أوكسيتوسين.',40:'الموعد الرسمي! إذا لم تلدي لا تقلقي، الأسبوع 41-42 طبيعي.',
+  41:'الطبيب قد يناقش معكِ تحفيز الولادة.',42:'أقصى حد آمن — سيُحفَّز الطلق طبياً.'
+};
+
+let currentMethod = 'lmp';
+
+function switchMethod(m) {
+  currentMethod = m;
+  document.querySelectorAll('.method-tab').forEach((t,i)=>{
+    t.classList.toggle('active',(m==='lmp'&&i===0)||(m==='due'&&i===1)||(m==='weeks'&&i===2));
+  });
+  document.querySelectorAll('.method-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+m).classList.add('active');
+}
+
+function calculateWeeks() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  let daysPassed, dueDate, weeks, days;
+
+  if(currentMethod === 'lmp') {
+    const v = document.getElementById('lmp-input').value;
+    if(!v){alert('يرجى إدخال تاريخ آخر دورة شهرية');return;}
+    const lmp = new Date(v);
+    daysPassed = Math.floor((today - lmp)/86400000);
+    weeks = Math.floor(daysPassed/7);
+    days = daysPassed % 7;
+    dueDate = new Date(lmp); dueDate.setDate(dueDate.getDate()+280);
+  } else if(currentMethod === 'due') {
+    const v = document.getElementById('due-input').value;
+    if(!v){alert('يرجى إدخال موعد الولادة');return;}
+    const due = new Date(v);
+    const lmpCalc = new Date(due); lmpCalc.setDate(lmpCalc.getDate()-280);
+    daysPassed = Math.floor((today - lmpCalc)/86400000);
+    weeks = Math.floor(daysPassed/7);
+    days = daysPassed % 7;
+    dueDate = due;
+  } else {
+    weeks = parseInt(document.getElementById('w-input').value)||0;
+    days = parseInt(document.getElementById('d-input').value)||0;
+    daysPassed = weeks*7+days;
+    const lmpCalc = new Date(today); lmpCalc.setDate(lmpCalc.getDate()-daysPassed);
+    dueDate = new Date(lmpCalc); dueDate.setDate(dueDate.getDate()+280);
+  }
+
+  if(weeks < 0||weeks > 45){alert('الرجاء إدخال تاريخ صحيح');return;}
+
+  const daysRemaining = Math.max(0, Math.floor((dueDate-today)/86400000));
+  const weeksRemaining = Math.floor(daysRemaining/7);
+  const pct = Math.min(100, Math.round((daysPassed/280)*100));
+  const months = Math.floor(weeks/4.33);
+
+  let trimName, trimEmoji;
+  if(weeks<=13){trimName='الثلث الأول';trimEmoji='🌱';}
+  else if(weeks<=26){trimName='الثلث الثاني';trimEmoji='🌸';}
+  else{trimName='الثلث الثالث';trimEmoji='🌺';}
+
+  const safeWeek = Math.max(1, Math.min(42, weeks||1));
+  const expectText = weekExpectations[safeWeek] || 'تابعي طبيبك لمعرفة مستجدات هذا الأسبوع.';
+
+  document.getElementById('big-weeks-num').textContent = weeks;
+  document.getElementById('big-days-extra').textContent = days > 0 ? `+ ${days} أيام` : '';
+  document.getElementById('rg-days').textContent = daysPassed;
+  document.getElementById('rg-months').textContent = months || '< 1';
+  document.getElementById('rg-remaining').textContent = weeksRemaining;
+  document.getElementById('rg-pct').textContent = pct+'%';
+  document.getElementById('prog-pct-label').textContent = pct+'%';
+  document.getElementById('trim-badge').textContent = `${trimEmoji} ${trimName}`;
+  document.getElementById('expect-text').textContent = expectText;
+
+  setTimeout(()=>{ document.getElementById('prog-fill').style.width = pct+'%'; },100);
+
+  const result = document.getElementById('big-result');
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('lmp-input').max = today;
+});
+</script>
+</body>
+</html>

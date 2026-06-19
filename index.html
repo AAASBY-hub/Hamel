@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="حاسبة موعد الولادة - احسب موعد ولادتك المتوقع وعدد أسابيع الحمل بدقة">
+<title>حاسبة موعد الولادة | Pregnancy Due Date Calculator</title>
+
+<!-- Preconnect for fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== TOKENS ===== */
+  :root {
+    --rose:     #E8637A;
+    --rose-light: #FDEEF1;
+    --rose-mid: #F5A8B5;
+    --plum:     #6B3D52;
+    --plum-dark:#4A2538;
+    --sand:     #FDF8F5;
+    --white:    #FFFFFF;
+    --text:     #2D1B24;
+    --muted:    #9B7A86;
+    --border:   #F0DCE2;
+    --success:  #4CAF8A;
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+
+    --shadow-soft: 0 4px 24px rgba(107,61,82,0.08);
+    --shadow-card: 0 8px 40px rgba(107,61,82,0.12);
+    --shadow-glow: 0 0 60px rgba(232,99,122,0.2);
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--rose-light);
+    color: var(--rose);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-badge span { font-size: 16px; }
+
+  .header h1 {
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 800;
+    color: var(--plum-dark);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .header h1 em {
+    font-style: normal;
+    color: var(--rose);
+    position: relative;
+  }
+
+  .header h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--rose-mid));
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ===== PROGRESS WEEKS VISUAL ===== */
+  .weeks-visual {
+    background: linear-gradient(135deg, var(--plum) 0%, var(--plum-dark) 100%);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    display: none;
+  }
+
+  .weeks-visual.show { display: block; animation: slideDown 0.4s ease; }
+
+  .weeks-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .weeks-visual::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 220px; height: 220px;
+    background: rgba(232,99,122,0.1);
+    border-radius: 50%;
+  }
+
+  .weeks-visual-inner { position: relative; z-index: 1; }
+
+  .result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .result-main { }
+
+  .result-label {
+    color: var(--rose-mid);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .result-date {
+    color: white;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .result-badge {
+    background: var(--rose);
+    color: white;
+    border-radius: var(--radius-md);
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .result-badge-num {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+
+  .result-badge-text {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin-bottom: 20px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), #F5A8B5);
+    border-radius: 100px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  /* Trimester indicator */
+  .trimester-wrap {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .trim-item {
+    flex: 1;
+    height: 6px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trim-item.active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--rose);
+  }
+
+  .trim-item.done::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .trim-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .trim-labels span {
+    color: rgba(255,255,255,0.4);
+    font-size: 10px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .trim-labels span.active { color: var(--rose-mid); font-weight: 700; }
+
+  /* ===== CALCULATOR CARD ===== */
+  .calc-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 36px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title-icon {
+    width: 36px; height: 36px;
+    background: var(--rose-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Method tabs */
+  .method-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--rose-light);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 28px;
+  }
+
+  .method-tab {
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .method-tab.active {
+    background: white;
+    color: var(--plum);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Form */
+  .form-group { margin-bottom: 20px; }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--plum);
+    margin-bottom: 8px;
+  }
+
+  .form-hint {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-right: 6px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--sand);
+    transition: all 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--rose);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(232,99,122,0.08);
+  }
+
+  /* Cycle length selector */
+  .cycle-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cycle-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--border);
+    border-radius: 100px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .cycle-btn.selected, .cycle-btn:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: var(--rose-light);
+  }
+
+  /* Calculate button */
+  .calc-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--rose) 0%, #D44D65 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(232,99,122,0.35);
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .calc-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .calc-btn:hover::before { left: 100%; }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,99,122,0.4);
+  }
+
+  .calc-btn:active { transform: translateY(0); }
+
+  /* ===== INFO CARDS ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .info-card {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .info-card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .info-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    margin-bottom: 6px;
+  }
+
+  .info-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-section { margin-bottom: 24px; }
+
+  .faq-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--plum-dark);
+    margin-bottom: 16px;
+  }
+
+  .faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 18px 20px;
+    text-align: right;
+    background: none;
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: background 0.2s;
+  }
+
+  .faq-question:hover { background: var(--sand); }
+
+  .faq-icon {
+    width: 24px; height: 24px;
+    background: var(--rose-light);
+    color: var(--rose);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer-inner {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .footer p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .disclaimer {
+    background: #FFF8E7;
+    border: 1px solid #FFD98E;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #7A5C00;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  /* ===== SHARE ===== */
+  .share-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .share-btn {
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--plum);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .share-btn:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: var(--rose-light);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .calc-card { padding: 24px 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-num  { font-size: 18px; }
+    .header    { padding: 32px 0 24px; }
+  }
+
+  @media (max-width: 380px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .result-top { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ===== HIDDEN METHOD PANELS ===== */
+  .method-panel { display: none; }
+  .method-panel.active { display: block; }
+
+  /* Ad placeholder */
+  .ad-slot {
+    background: white;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 24px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة موعد الولادة",
+  "description": "احسب موعد ولادتك المتوقع وعدد أسابيع الحمل بدقة",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كيف تُحسب مدة الحمل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تُحسب مدة الحمل من أول يوم في آخر دورة شهرية، وتبلغ المدة الطبيعية 40 أسبوعاً أي 280 يوماً."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين تاريخ الإباضة وتاريخ الدورة الشهرية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تاريخ الإباضة يكون في الغالب في اليوم 14 من الدورة، وهو يعطي نتيجة أدق لبعض النساء ذوات الدورات غير المنتظمة."
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<script src="nav.js"></script>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-badge"><span>🌸</span> حاسبة طبية مجانية</div>
+    <h1>موعد <em>ولادتك</em><br>في ثوانٍ</h1>
+    <p>أدخلي تاريخ آخر دورة شهرية واحصلي على موعد الولادة المتوقع وتفاصيل كاملة عن رحلة حملك</p>
+  </header>
+
+  <!-- AD SLOT TOP -->
+  <div class="ad-slot" id="ad-top">
+    <!-- Google AdSense: أضف كود الإعلان هنا -->
+    إعلان
+  </div>
+
+  <!-- RESULT (hidden until calculated) -->
+  <div class="weeks-visual" id="result-section">
+    <div class="weeks-visual-inner">
+      <div class="result-top">
+        <div class="result-main">
+          <div class="result-label">موعد الولادة المتوقع</div>
+          <div class="result-date" id="due-date-display">—</div>
+        </div>
+        <div class="result-badge">
+          <span class="result-badge-num" id="weeks-display">0</span>
+          <span class="result-badge-text">أسبوع</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>بداية الحمل</span>
+          <span id="progress-pct">0%</span>
+          <span>الولادة</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num" id="days-remaining">—</span>
+          <div class="stat-label">يوم متبقي</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="trimester-display">—</span>
+          <div class="stat-label">الثلث</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="months-display">—</span>
+          <div class="stat-label">شهر</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="trimester-wrap" id="trim-bars">
+          <div class="trim-item" id="t1"></div>
+          <div class="trim-item" id="t2"></div>
+          <div class="trim-item" id="t3"></div>
+        </div>
+        <div class="trim-labels">
+          <span id="tl1">الثلث الأول</span>
+          <span id="tl2">الثلث الثاني</span>
+          <span id="tl3">الثلث الثالث</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR CARD -->
+  <div class="calc-card">
+    <div class="card-title">
+      <div class="card-title-icon">🗓️</div>
+      احسبي موعد ولادتك
+    </div>
+
+    <!-- METHOD TABS -->
+    <div class="method-tabs">
+      <button class="method-tab active" onclick="switchMethod('lmp')">تاريخ آخر دورة</button>
+      <button class="method-tab" onclick="switchMethod('ovulation')">تاريخ الإباضة</button>
+    </div>
+
+    <!-- LMP METHOD -->
+    <div class="method-panel active" id="panel-lmp">
+      <div class="form-group">
+        <label class="form-label" for="lmp-date">
+          تاريخ أول يوم في آخر دورة شهرية
+          <span class="form-hint">اليوم، الشهر، السنة</span>
+        </label>
+        <input type="date" id="lmp-date" class="form-input" max="">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">طول دورتك الشهرية (أيام)</label>
+        <div class="cycle-options" id="cycle-options">
+          <button class="cycle-btn" onclick="selectCycle(21,this)">21</button>
+          <button class="cycle-btn" onclick="selectCycle(25,this)">25</button>
+          <button class="cycle-btn selected" onclick="selectCycle(28,this)">28</button>
+          <button class="cycle-btn" onclick="selectCycle(30,this)">30</button>
+          <button class="cycle-btn" onclick="selectCycle(35,this)">35</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVULATION METHOD -->
+    <div class="method-panel" id="panel-ovulation">
+      <div class="form-group">
+        <label class="form-label" for="ovulation-date">
+          تاريخ الإباضة أو تاريخ العلاقة الزوجية
+        </label>
+        <input type="date" id="ovulation-date" class="form-input" max="">
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">
+      🧮 احسبي الآن
+    </button>
+  </div>
+
+  <!-- AD SLOT MIDDLE (after result) -->
+  <div class="ad-slot" id="ad-middle">
+    <!-- Google AdSense: أضف كود الإعلان هنا -->
+    إعلان
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="info-card-icon">🧬</span>
+      <h3>كيف تعمل الحاسبة؟</h3>
+      <p>تعتمد على قاعدة نيجيل الطبية المعتمدة عالمياً: مدة الحمل 280 يوماً من آخر دورة.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">📊</span>
+      <h3>مدى الدقة</h3>
+      <p>موعد الولادة الفعلي يقع في نافذة ±2 أسبوع من الموعد المحسوب لـ 80% من الحالات.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">🔒</span>
+      <h3>خصوصيتك محفوظة</h3>
+      <p>لا نحفظ أي بيانات. كل الحسابات تتم في متصفحك مباشرة.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">🌙</span>
+      <h3>الثلاثة أثلاث</h3>
+      <p>أسابيع 1–13 الأول، 14–26 الثاني، 27–40 الثالث. كل ثلث مرحلة تطور مختلفة.</p>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <span>⚠️</span>
+    <span>هذه الحاسبة للاسترشاد فقط وليست بديلاً عن استشارة طبيب متخصص. يرجى مراجعة طبيبك لتحديد موعد الولادة بدقة عبر الفحص السريري والسونار.</span>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 class="faq-title">أسئلة شائعة</h2>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">
+        كيف تُحسب مدة الحمل؟
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">تُحسب مدة الحمل من أول يوم في آخر دورة شهرية وتبلغ 40 أسبوعاً (280 يوماً). وهذا ما تعتمده هذه الحاسبة استناداً إلى قاعدة نيجيل الطبية المعتمدة عالمياً.</div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">
+        ما الفرق بين طريقة الدورة وطريقة الإباضة؟
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">طريقة الدورة الشهرية هي الأكثر شيوعاً وتعتمد على أول يوم في الدورة. أما طريقة الإباضة فتناسب النساء اللواتي يعرفن تاريخ إباضتهن بدقة عبر أجهزة القياس أو التتبع.</div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">
+        هل الموعد المحسوب دقيق 100%؟
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">لا. يُعدّ الموعد تقديراً علمياً لا ضماناً. فقط 5% من الأمهات يلدن في الموعد المحدد تماماً. معظم الولادات تقع في نطاق أسبوعين قبله أو بعده.</div>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">
+        متى يبدأ الثلث الثالث من الحمل؟
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">يبدأ الثلث الثالث من الأسبوع 27 وحتى الأسبوع 40. وهي مرحلة اكتمال نمو الجنين والاستعداد للولادة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>حاسبة موعد الولادة — أداة مجانية للاسترشاد الصحي</p>
+    <p style="margin-top:4px; font-size:12px;">© 2024 · جميع الحقوق محفوظة</p>
+  </footer>
+
+</div>
+
+<script>
+// ===== STATE =====
+let selectedCycle = 28;
+let currentMethod = 'lmp';
+
+// Set max date to today
+document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('lmp-date').max = today;
+  document.getElementById('ovulation-date').max = today;
+});
+
+// ===== METHOD SWITCH =====
+function switchMethod(method) {
+  currentMethod = method;
+  document.querySelectorAll('.method-tab').forEach((t,i) => {
+    t.classList.toggle('active', (method === 'lmp' && i === 0) || (method === 'ovulation' && i === 1));
+  });
+  document.querySelectorAll('.method-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + method).classList.add('active');
+}
+
+// ===== CYCLE SELECT =====
+function selectCycle(days, btn) {
+  selectedCycle = days;
+  document.querySelectorAll('.cycle-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// ===== FAQ TOGGLE =====
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ===== CALCULATE =====
+function calculate() {
+  let conception, dueDate;
+
+  if (currentMethod === 'lmp') {
+    const lmpVal = document.getElementById('lmp-date').value;
+    if (!lmpVal) { alert('يرجى إدخال تاريخ آخر دورة شهرية'); return; }
+    const lmp = new Date(lmpVal);
+    // Adjust for cycle length: add (cycle - 28) days
+    const adjustment = selectedCycle - 28;
+    dueDate = new Date(lmp);
+    dueDate.setDate(dueDate.getDate() + 280 + adjustment);
+    conception = new Date(lmp);
+    conception.setDate(conception.getDate() + 14 + adjustment);
+  } else {
+    const ovVal = document.getElementById('ovulation-date').value;
+    if (!ovVal) { alert('يرجى إدخال تاريخ الإباضة'); return; }
+    const ov = new Date(ovVal);
+    dueDate = new Date(ov);
+    dueDate.setDate(dueDate.getDate() + 266);
+    conception = ov;
+  }
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  // Pregnancy start (LMP)
+  let pregnancyStart;
+  if (currentMethod === 'lmp') {
+    pregnancyStart = new Date(document.getElementById('lmp-date').value);
+  } else {
+    pregnancyStart = new Date(conception);
+    pregnancyStart.setDate(pregnancyStart.getDate() - 14);
+  }
+
+  const totalDays = 280;
+  const daysPassed = Math.floor((today - pregnancyStart) / 86400000);
+  const daysRemaining = Math.max(0, Math.floor((dueDate - today) / 86400000));
+  const weeksPregnant = Math.max(0, Math.floor(daysPassed / 7));
+  const pct = Math.min(100, Math.max(0, Math.round((daysPassed / totalDays) * 100)));
+
+  // Trimester
+  let trimester, trimName;
+  if (weeksPregnant <= 13) { trimester = 1; trimName = 'الأول'; }
+  else if (weeksPregnant <= 26) { trimester = 2; trimName = 'الثاني'; }
+  else { trimester = 3; trimName = 'الثالث'; }
+
+  // Months approx
+  const months = Math.floor(weeksPregnant / 4.33);
+
+  // Format due date in Arabic
+  const dueDateStr = dueDate.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Update UI
+  document.getElementById('due-date-display').textContent = dueDateStr;
+  document.getElementById('weeks-display').textContent = weeksPregnant;
+  document.getElementById('days-remaining').textContent = daysRemaining;
+  document.getElementById('trimester-display').textContent = trimName;
+  document.getElementById('months-display').textContent = months || '—';
+  document.getElementById('progress-pct').textContent = pct + '%';
+
+  // Animate progress bar
+  setTimeout(() => {
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }, 100);
+
+  // Trimester bars
+  ['t1','t2','t3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.className = 'trim-item';
+    if (i + 1 < trimester) el.classList.add('done');
+    if (i + 1 === trimester) el.classList.add('active');
+  });
+
+  ['tl1','tl2','tl3'].forEach((id,i) => {
+    document.getElementById(id).className = (i + 1 === trimester) ? 'active' : '';
+  });
+
+  // Show result
+  const resultSection = document.getElementById('result-section');
+  resultSection.classList.add('show');
+  resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>

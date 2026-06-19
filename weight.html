@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO META ===== -->
+<title>حاسبة وزن الجنين بالأسابيع | وزن الجنين الطبيعي في كل أسبوع حمل</title>
+<meta name="description" content="اعرفي وزن جنينك الطبيعي في كل أسبوع من أسابيع الحمل. جدول وزن الجنين من الأسبوع 8 إلى 40. حاسبة وزن الجنين بالجرام والسنتيمتر وفق معايير WHO.">
+<meta name="keywords" content="وزن الجنين بالأسابيع, وزن الجنين الطبيعي, جدول وزن الجنين, وزن الجنين في الأسبوع 20, وزن الجنين في الشهر السابع, حجم الجنين بالأسابيع, طول الجنين بالأسابيع, وزن الجنين السليم, مراحل نمو الجنين, baby weight by week, fetal weight calculator, fetal growth chart, baby size pregnancy week">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoursite.com/weight.html">
+<meta property="og:title" content="حاسبة وزن الجنين بالأسابيع - جدول النمو الطبيعي">
+<meta property="og:description" content="تابعي نمو جنينك أسبوعاً بأسبوع من الأسبوع 8 إلى 40. وزن وطول وحجم مقارنة بالفاكهة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose:#E8637A;--rose-light:#FDEEF1;--rose-mid:#F5A8B5;
+  --plum:#6B3D52;--plum-dark:#4A2538;
+  --sand:#FDF8F5;--white:#FFFFFF;
+  --text:#2D1B24;--muted:#9B7A86;--border:#F0DCE2;
+  --green:#4CAF8A;--green-light:#E8F5F0;
+  --orange:#F59E0B;--orange-light:#FEF3C7;
+  --radius-sm:12px;--radius-md:20px;--radius-lg:32px;
+  --shadow-soft:0 4px 24px rgba(107,61,82,0.08);
+  --shadow-card:0 8px 40px rgba(107,61,82,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;line-height:1.6;}
+.page{max-width:780px;margin:0 auto;padding:0 16px 80px;}
+
+.header{text-align:center;padding:40px 0 28px;}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);color:var(--green);font-size:13px;font-weight:700;padding:6px 16px;border-radius:100px;margin-bottom:18px;}
+.header h1{font-size:clamp(26px,5.5vw,40px);font-weight:800;color:var(--plum-dark);line-height:1.2;margin-bottom:10px;}
+.header h1 em{font-style:normal;color:var(--rose);}
+.header p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto;}
+
+/* RESULT CARD */
+.result-card{background:linear-gradient(135deg,var(--plum) 0%,var(--plum-dark) 100%);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;display:none;animation:slideDown 0.4s ease;}
+.result-card.show{display:block;}
+.result-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;}
+.fruit-display{font-size:64px;line-height:1;flex-shrink:0;animation:bounce 0.5s ease;}
+.result-info{}
+.result-week-label{color:var(--rose-mid);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.result-week-title{color:white;font-size:clamp(20px,4vw,28px);font-weight:800;line-height:1.2;margin-bottom:6px;}
+.result-fruit-name{color:rgba(255,255,255,0.6);font-size:14px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.r-stat{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:14px;text-align:center;}
+.r-stat-num{color:white;font-size:22px;font-weight:800;display:block;line-height:1;}
+.r-stat-label{color:rgba(255,255,255,0.5);font-size:11px;margin-top:4px;}
+
+/* GROWTH BAR */
+.growth-wrap{margin-top:20px;}
+.growth-label{display:flex;justify-content:space-between;color:rgba(255,255,255,0.5);font-size:11px;margin-bottom:6px;}
+.growth-track{height:8px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;}
+.growth-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--rose-mid));border-radius:100px;transition:width 1s cubic-bezier(.4,0,.2,1);width:0%;}
+
+/* CALC CARD */
+.calc-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:32px;margin-bottom:24px;border:1px solid var(--border);}
+.card-title{font-size:17px;font-weight:700;color:var(--plum-dark);margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.card-title-icon{width:34px;height:34px;background:var(--rose-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+
+/* WEEK SLIDER */
+.week-slider-wrap{margin-bottom:24px;}
+.week-value-display{text-align:center;font-size:48px;font-weight:800;color:var(--plum-dark);line-height:1;margin-bottom:4px;}
+.week-value-label{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px;}
+.slider{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:100px;background:var(--border);outline:none;cursor:pointer;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--rose);cursor:pointer;box-shadow:0 2px 8px rgba(232,99,122,0.4);}
+.slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--rose);cursor:pointer;border:none;}
+.slider-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px;}
+.calc-btn{width:100%;padding:17px;background:linear-gradient(135deg,var(--rose) 0%,#D44D65 100%);color:white;border:none;border-radius:var(--radius-md);font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 20px rgba(232,99,122,0.35);margin-top:6px;}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,99,122,0.4);}
+
+/* FULL TABLE */
+.table-card{background:white;border-radius:var(--radius-lg);padding:28px;margin-bottom:24px;border:1px solid var(--border);}
+.table-card h2{font-size:18px;font-weight:700;color:var(--plum-dark);margin-bottom:16px;}
+.data-table-wrap{overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--border);}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px;}
+.data-table th{background:var(--plum-dark);color:white;padding:10px 12px;text-align:center;font-weight:700;font-family:'Tajawal',sans-serif;}
+.data-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border);color:var(--text);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--rose-light);}
+.data-table td:first-child{font-weight:700;color:var(--plum);}
+.data-table .active-row td{background:var(--rose-light);font-weight:700;}
+.data-table .trimester-header td{background:var(--sand);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;}
+
+/* SIGNS */
+.dev-timeline{margin-bottom:24px;}
+.dev-title{font-size:18px;font-weight:700;color:var(--plum-dark);margin-bottom:14px;}
+.dev-item{background:white;border-radius:var(--radius-md);padding:18px 20px;margin-bottom:10px;border:1px solid var(--border);display:flex;gap:14px;align-items:flex-start;}
+.dev-icon{font-size:28px;flex-shrink:0;margin-top:2px;}
+.dev-week{font-size:12px;font-weight:700;color:var(--rose);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.dev-desc{font-size:14px;color:var(--text);font-weight:500;}
+.dev-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+
+/* FAQ & others */
+.faq-section{margin-bottom:24px;}
+.faq-title{font-size:20px;font-weight:700;color:var(--plum-dark);margin-bottom:14px;}
+.faq-item{background:white;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden;}
+.faq-question{width:100%;padding:16px 18px;text-align:right;background:none;border:none;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background 0.2s;}
+.faq-question:hover{background:var(--sand);}
+.faq-icon{width:22px;height:22px;background:var(--rose-light);color:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;transition:transform 0.2s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+.faq-item.open .faq-answer{max-height:300px;}
+.faq-answer-inner{padding:0 18px 16px;font-size:13px;color:var(--muted);line-height:1.7;}
+.disclaimer{background:#FFF8E7;border:1px solid #FFD98E;border-radius:var(--radius-sm);padding:13px 16px;font-size:13px;color:#7A5C00;margin-bottom:22px;display:flex;gap:8px;line-height:1.6;}
+.ad-slot{background:white;border:2px dashed var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;color:var(--muted);font-size:12px;margin-bottom:22px;min-height:90px;display:flex;align-items:center;justify-content:center;}
+.footer{text-align:center;padding:28px 0 0;border-top:1px solid var(--border);}
+.footer p{color:var(--muted);font-size:13px;}
+.seo-content{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px;background:white;border-radius:var(--radius-md);padding:24px;border:1px solid var(--border);}
+.seo-content h2{font-size:17px;font-weight:700;color:var(--plum-dark);margin-bottom:10px;}
+.seo-content p{margin-bottom:10px;}
+
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+@media(max-width:600px){.calc-card{padding:22px 18px;}.result-stats{grid-template-columns:1fr 1fr;}.result-top{flex-direction:column;align-items:center;text-align:center;}}
+</style>
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة وزن الجنين بالأسابيع",
+  "description": "جدول وزن وطول الجنين من الأسبوع 8 إلى 40 وفق معايير WHO",
+  "url": "https://yoursite.com/weight.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "ar",
+  "offers": {"@type":"Offer","price":"0"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"ما هو وزن الجنين الطبيعي في الأسبوع 20؟","acceptedAnswer":{"@type":"Answer","text":"في الأسبوع العشرين يبلغ وزن الجنين الطبيعي حوالي 300 جرام وطوله نحو 25 سنتيمتر."}},
+    {"@type":"Question","name":"ما وزن الجنين في الشهر السابع؟","acceptedAnswer":{"@type":"Answer","text":"في الشهر السابع (الأسابيع 28-31) يتراوح وزن الجنين بين 1000 و1500 جرام تقريباً."}},
+    {"@type":"Question","name":"كيف أعرف أن وزن جنيني طبيعي؟","acceptedAnswer":{"@type":"Answer","text":"يُقاس وزن الجنين بالسونار ويُقارن بجداول النمو الطبية. إذا كان الوزن بين الشريحة العاشرة والتسعين من المعيار فهو طبيعي."}},
+    {"@type":"Question","name":"متى يبدأ الجنين في اكتساب الوزن بسرعة؟","acceptedAnswer":{"@type":"Answer","text":"يبدأ الجنين في اكتساب الوزن بسرعة ملحوظة من الأسبوع 28، إذ يزداد وزنه نحو 200-250 جراماً كل أسبوع حتى الولادة."}}
+  ]
+}
+</script>
+</head>
+
+<body>
+<script src="nav.js"></script>
+<div class="page">
+
+  <header class="header">
+    <div class="header-badge"><span>⚖️</span> وزن وطول الجنين</div>
+    <h1>نمو جنينك<br><em>أسبوعاً بأسبوع</em></h1>
+    <p>تابعي وزن وطول جنينك من الأسبوع 8 إلى 40 مع مقارنة حجمه بالفاكهة وأبرز مراحل تطوره</p>
+  </header>
+
+  <div class="ad-slot"><!-- AdSense: ad-top --></div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="result-card">
+    <div class="result-top">
+      <div class="fruit-display" id="fruit-emoji">🫐</div>
+      <div class="result-info">
+        <div class="result-week-label">الأسبوع الحالي</div>
+        <div class="result-week-title" id="res-week-title">—</div>
+        <div class="result-fruit-name" id="res-fruit-name">—</div>
+      </div>
+    </div>
+    <div class="result-stats">
+      <div class="r-stat"><span class="r-stat-num" id="res-weight">—</span><div class="r-stat-label">الوزن (جرام)</div></div>
+      <div class="r-stat"><span class="r-stat-num" id="res-length">—</span><div class="r-stat-label">الطول (سم)</div></div>
+      <div class="r-stat"><span class="r-stat-num" id="res-trimester">—</span><div class="r-stat-label">الثلث</div></div>
+    </div>
+    <div class="growth-wrap">
+      <div class="growth-label"><span>الأسبوع 8</span><span id="res-pct">0%</span><span>الأسبوع 40</span></div>
+      <div class="growth-track"><div class="growth-fill" id="growth-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- CALC -->
+  <div class="calc-card">
+    <div class="card-title"><div class="card-title-icon">⚖️</div> اختاري أسبوع الحمل</div>
+    <div class="week-slider-wrap">
+      <div class="week-value-display" id="week-display">20</div>
+      <div class="week-value-label">أسبوع الحمل</div>
+      <input type="range" class="slider" id="week-slider" min="8" max="40" value="20" oninput="updateSlider(this.value)">
+      <div class="slider-labels"><span>أ.8</span><span>أ.16</span><span>أ.24</span><span>أ.32</span><span>أ.40</span></div>
+    </div>
+    <button class="calc-btn" onclick="showWeekData()">⚖️ اعرضي بيانات هذا الأسبوع</button>
+  </div>
+
+  <div class="ad-slot"><!-- AdSense: ad-middle --></div>
+
+  <!-- FULL TABLE -->
+  <div class="table-card">
+    <h2>جدول وزن الجنين الكامل من الأسبوع 8 إلى 40</h2>
+    <div class="data-table-wrap">
+      <table class="data-table" id="weight-table">
+        <thead>
+          <tr>
+            <th>الأسبوع</th>
+            <th>الوزن (جرام)</th>
+            <th>الطول (سم)</th>
+            <th>المقارنة</th>
+            <th>الثلث</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="dev-timeline">
+    <h2 class="dev-title">أبرز مراحل تطور الجنين</h2>
+    <div class="dev-item"><div class="dev-icon">🫀</div><div><div class="dev-week">الأسبوع 6-8</div><div class="dev-desc">بدء نبضات القلب</div><div class="dev-sub">ينبض قلب الجنين لأول مرة ويمكن رؤيته بالسونار المبكر</div></div></div>
+    <div class="dev-item"><div class="dev-icon">🧠</div><div><div class="dev-week">الأسبوع 10-12</div><div class="dev-desc">اكتمال شكل الجنين</div><div class="dev-sub">تكتمل جميع الأعضاء الرئيسية وتبدأ مرحلة النمو والتطور</div></div></div>
+    <div class="dev-item"><div class="dev-icon">👂</div><div><div class="dev-week">الأسبوع 16-18</div><div class="dev-desc">السمع والحركة</div><div class="dev-sub">يبدأ الجنين في السمع وتشعرين بحركاته الأولى (اللفّ)</div></div></div>
+    <div class="dev-item"><div class="dev-icon">👁️</div><div><div class="dev-week">الأسبوع 22-24</div><div class="dev-desc">فتح العينين</div><div class="dev-sub">تبدأ العيون في الانفتاح والجنين يستجيب للضوء والصوت</div></div></div>
+    <div class="dev-item"><div class="dev-icon">🫁</div><div><div class="dev-week">الأسبوع 28-32</div><div class="dev-desc">نضج الرئتين</div><div class="dev-sub">تبدأ الرئتان في إنتاج الفاعل السطحي — مرحلة حاسمة للبقاء</div></div></div>
+    <div class="dev-item"><div class="dev-icon">🎉</div><div><div class="dev-week">الأسبوع 37-40</div><div class="dev-desc">الجنين مكتمل النمو</div><div class="dev-sub">يصل متوسط الوزن 3.2-3.5 كجم والطول 50-52 سم</div></div></div>
+  </div>
+
+  <div class="seo-content">
+    <h2>وزن الجنين الطبيعي في كل شهر من الحمل</h2>
+    <p>يختلف وزن الجنين اختلافاً كبيراً بحسب الشهر: في الشهر الثالث لا يتجاوز 28 جراماً، وفي الشهر السادس يصل إلى 660 جراماً، أما في الشهر التاسع فيتراوح بين 3000 و3600 جرام. هذه الحاسبة تعرض معايير منظمة الصحة العالمية WHO للنمو الجنيني.</p>
+    <h2>كيف يُقاس وزن الجنين بالسونار؟</h2>
+    <p>يُقاس وزن الجنين بالسونار عبر قياسات BPD (قطر الرأس) وHC (محيط الرأس) وAC (محيط البطن) وFL (طول الفخذ)، ثم يُحسب الوزن التقديري بمعادلات طبية معتمدة. الدقة تتراوح بين 85-95% مقارنة بالوزن الفعلي عند الولادة.</p>
+  </div>
+
+  <div class="disclaimer">
+    <span>⚠️</span>
+    <span>البيانات الواردة مستندة إلى متوسطات منظمة الصحة العالمية وهي للاسترشاد فقط. قد يختلف نمو جنينك بشكل طبيعي. استشيري طبيبك لمتابعة نمو الجنين بدقة عبر السونار الدوري.</span>
+  </div>
+
+  <div class="faq-section">
+    <h2 class="faq-title">أسئلة شائعة عن وزن الجنين</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">ما وزن الجنين الطبيعي في الأسبوع 20؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">في الأسبوع العشرين يبلغ وزن الجنين الطبيعي حوالي 300 جرام وطوله نحو 25.6 سنتيمتر. يُعدّ هذا الأسبوع منتصف الحمل ومرحلة السونار التشريحي.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">ما وزن الجنين في الشهر السابع؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">يتراوح وزن الجنين في الشهر السابع (الأسابيع 25-28) بين 660 و1000 جرام تقريباً، مع ارتفاع ملحوظ في معدل النمو الأسبوعي.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">هل الوزن الأقل من المتوسط خطر؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">ليس بالضرورة. يختلف الجنين من أم لأخرى. الطبيب يقيّم النمو عبر متابعة منحنى النمو على مدى عدة فحوصات لا قياس واحد. إذا كان الوزن أقل من الشريحة العاشرة فقد يستدعي متابعة أوثق.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">متى يكتسب الجنين الوزن بأسرع وتيرة؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">يكتسب الجنين الوزن بأسرع وتيرة في الثلث الثالث خاصةً من الأسبوع 28 إلى 36، إذ يزداد وزنه بمعدل 200-250 جراماً أسبوعياً.</div></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>حاسبة وزن الجنين بالأسابيع — بيانات وفق معايير WHO</p>
+    <p style="margin-top:4px;font-size:12px;">© 2024 · جميع الحقوق محفوظة</p>
+  </footer>
+</div>
+
+<script>
+// Data: week, weight(g), length(cm), fruit emoji, fruit name Arabic, trimester
+const weekData = {
+  8:  {w:1,    l:1.6,  e:'🫐', f:'عنبة',          t:1},
+  9:  {w:2,    l:2.3,  e:'🍇', f:'حبة عنب',        t:1},
+  10: {w:4,    l:3.1,  e:'🍓', f:'فراولة',          t:1},
+  11: {w:7,    l:4.1,  e:'🍋', f:'ليمونة صغيرة',   t:1},
+  12: {w:14,   l:5.4,  e:'🥝', f:'كيوي',            t:1},
+  13: {w:23,   l:7.4,  e:'🍑', f:'خوخة',            t:1},
+  14: {w:43,   l:8.7,  e:'🍊', f:'برتقالة صغيرة',  t:2},
+  15: {w:70,   l:10.1, e:'🍎', f:'تفاحة',           t:2},
+  16: {w:100,  l:11.6, e:'🥑', f:'أفوكادو',         t:2},
+  17: {w:140,  l:13,   e:'🍐', f:'كمثرى',           t:2},
+  18: {w:190,  l:14.2, e:'🥭', f:'مانجو صغيرة',    t:2},
+  19: {w:240,  l:15.3, e:'🍌', f:'موزة',            t:2},
+  20: {w:300,  l:25.6, e:'🌽', f:'كوب ذرة',         t:2},
+  21: {w:360,  l:26.7, e:'🥕', f:'جزرة كبيرة',     t:2},
+  22: {w:430,  l:27.8, e:'🌶️', f:'فلفل كبير',       t:2},
+  23: {w:501,  l:28.9, e:'🍆', f:'باذنجانة',        t:2},
+  24: {w:600,  l:30,   e:'🌽', f:'كوز ذرة كامل',   t:2},
+  25: {w:660,  l:34.6, e:'🥔', f:'بطاطا كبيرة',    t:2},
+  26: {w:760,  l:35.6, e:'🥬', f:'خس رأس',          t:2},
+  27: {w:875,  l:36.6, e:'🥦', f:'قرنبيط',          t:3},
+  28: {w:1005, l:37.6, e:'🍆', f:'باذنجانة كبيرة', t:3},
+  29: {w:1153, l:38.6, e:'🎃', f:'قرعة صغيرة',     t:3},
+  30: {w:1319, l:39.9, e:'🥥', f:'جوزة هند',        t:3},
+  31: {w:1502, l:41.1, e:'🍍', f:'أناناس',          t:3},
+  32: {w:1702, l:42.4, e:'🍈', f:'بطيخة صغيرة',    t:3},
+  33: {w:1918, l:43.7, e:'🍈', f:'شمامة',           t:3},
+  34: {w:2146, l:45,   e:'🥭', f:'مانجا كبيرة',    t:3},
+  35: {w:2383, l:46.2, e:'🍈', f:'بطيخة متوسطة',  t:3},
+  36: {w:2622, l:47.4, e:'🍉', f:'بطيخة',           t:3},
+  37: {w:2859, l:48.6, e:'🍉', f:'بطيخة كبيرة',    t:3},
+  38: {w:3083, l:49.8, e:'🎃', f:'يقطينة متوسطة',  t:3},
+  39: {w:3288, l:50.7, e:'🎃', f:'يقطينة كبيرة',   t:3},
+  40: {w:3462, l:51.2, e:'🎃', f:'يقطينة ضخمة',    t:3},
+};
+
+const trimNames = {1:'الأول', 2:'الثاني', 3:'الثالث'};
+let selectedWeek = 20;
+
+function updateSlider(val) {
+  selectedWeek = parseInt(val);
+  document.getElementById('week-display').textContent = val;
+}
+
+function showWeekData(week) {
+  const w = week || selectedWeek;
+  const d = weekData[w];
+  if(!d) return;
+  const card = document.getElementById('result-card');
+  document.getElementById('fruit-emoji').textContent = d.e;
+  document.getElementById('res-week-title').textContent = `الأسبوع ${w} من الحمل`;
+  document.getElementById('res-fruit-name').textContent = `بحجم ${d.f} تقريباً`;
+  document.getElementById('res-weight').textContent = d.w >= 1000 ? (d.w/1000).toFixed(2)+'كجم' : d.w+'جم';
+  document.getElementById('res-length').textContent = d.l+'سم';
+  document.getElementById('res-trimester').textContent = trimNames[d.t];
+  const pct = Math.round(((w-8)/(40-8))*100);
+  document.getElementById('res-pct').textContent = pct+'%';
+  setTimeout(()=>{ document.getElementById('growth-fill').style.width = pct+'%'; }, 100);
+  card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  // Highlight table row
+  document.querySelectorAll('.data-table tr').forEach(r=>r.classList.remove('active-row'));
+  const targetRow = document.getElementById('row-'+w);
+  if(targetRow) {
+    targetRow.classList.add('active-row');
+    setTimeout(()=>targetRow.scrollIntoView({behavior:'smooth',block:'nearest'}), 400);
+  }
+}
+
+// Build table
+function buildTable() {
+  const tbody = document.getElementById('table-body');
+  let html = '';
+  let lastTrim = 0;
+  Object.entries(weekData).forEach(([week, d]) => {
+    const w = parseInt(week);
+    if(d.t !== lastTrim) {
+      const trimLabel = d.t === 1 ? 'الثلث الأول (أ.8-13)' : d.t === 2 ? 'الثلث الثاني (أ.14-26)' : 'الثلث الثالث (أ.27-40)';
+      html += `<tr class="trimester-header"><td colspan="5">${trimLabel}</td></tr>`;
+      lastTrim = d.t;
+    }
+    const wDisplay = d.w >= 1000 ? (d.w/1000).toFixed(2)+' كجم' : d.w+' جم';
+    html += `<tr id="row-${w}" onclick="jumpToWeek(${w})" style="cursor:pointer">
+      <td>أ.${w}</td>
+      <td>${wDisplay}</td>
+      <td>${d.l} سم</td>
+      <td>${d.e} ${d.f}</td>
+      <td>${trimNames[d.t]}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+function jumpToWeek(w) {
+  selectedWeek = w;
+  document.getElementById('week-slider').value = w;
+  document.getElementById('week-display').textContent = w;
+  showWeekData(w);
+}
+
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+buildTable();
+// Auto show week 20 on load
+document.addEventListener('DOMContentLoaded', ()=>{ showWeekData(20); });
+</script>
+</body>
+</html>

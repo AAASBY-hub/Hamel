@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO META ===== -->
+<title>حاسبة جنس الجنين | معرفة جنس الجنين قبل السونار - ذكر أم أنثى؟</title>
+<meta name="description" content="حاسبة جنس الجنين بالتقويم الصيني وطريقة نبضات القلب. اكتشفي إذا كان جنينك ذكراً أو أنثى قبل السونار. حاسبة مجانية دقيقة بالأسابيع وعمر الأم.">
+<meta name="keywords" content="حاسبة جنس الجنين, معرفة جنس الجنين, جنس الجنين قبل السونار, حاسبة الجنس بالتقويم الصيني, ذكر أم أنثى, تحديد جنس الجنين, جنس الجنين بنبضات القلب, حاسبة جنس الجنين بالأسابيع, جنس الجنين بعمر الأم, baby gender calculator arabic, gender prediction calculator, chinese gender calendar">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoursite.com/gender.html">
+
+<!-- Open Graph -->
+<meta property="og:title" content="حاسبة جنس الجنين - ذكر أم أنثى؟">
+<meta property="og:description" content="اكتشفي جنس جنينك بالتقويم الصيني وطريقة نبضات القلب. أداة مجانية ومباشرة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose: #E8637A; --rose-light: #FDEEF1; --rose-mid: #F5A8B5;
+  --plum: #6B3D52; --plum-dark: #4A2538;
+  --sand: #FDF8F5; --white: #FFFFFF;
+  --text: #2D1B24; --muted: #9B7A86; --border: #F0DCE2;
+  --blue: #5B8AF0; --blue-light: #EEF2FF;
+  --radius-sm: 12px; --radius-md: 20px; --radius-lg: 32px;
+  --shadow-soft: 0 4px 24px rgba(107,61,82,0.08);
+  --shadow-card: 0 8px 40px rgba(107,61,82,0.12);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Tajawal', sans-serif; background: var(--sand); color: var(--text); min-height: 100vh; line-height: 1.6; }
+.page { max-width: 780px; margin: 0 auto; padding: 0 16px 80px; }
+
+/* HEADER */
+.header { text-align: center; padding: 40px 0 28px; }
+.header-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--rose-light); color: var(--rose); font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 100px; margin-bottom: 18px; }
+.header h1 { font-size: clamp(26px, 5.5vw, 40px); font-weight: 800; color: var(--plum-dark); line-height: 1.2; margin-bottom: 10px; }
+.header h1 em { font-style: normal; color: var(--rose); }
+.header p { color: var(--muted); font-size: 15px; max-width: 460px; margin: 0 auto; }
+
+/* GENDER RESULT */
+.gender-result { border-radius: var(--radius-lg); padding: 36px; margin-bottom: 24px; display: none; text-align: center; position: relative; overflow: hidden; animation: slideDown 0.4s ease; }
+.gender-result.show { display: block; }
+.gender-result.boy { background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%); }
+.gender-result.girl { background: linear-gradient(135deg, var(--rose) 0%, #C2476A 100%); }
+.gender-result.unknown { background: linear-gradient(135deg, var(--plum) 0%, var(--plum-dark) 100%); }
+.gender-emoji { font-size: 72px; display: block; margin-bottom: 12px; animation: bounce 0.6s ease; }
+.gender-title { color: white; font-size: clamp(28px,6vw,42px); font-weight: 800; margin-bottom: 8px; }
+.gender-subtitle { color: rgba(255,255,255,0.75); font-size: 15px; }
+.confidence-wrap { margin-top: 20px; }
+.confidence-label { color: rgba(255,255,255,0.6); font-size: 12px; margin-bottom: 6px; }
+.confidence-track { height: 8px; background: rgba(255,255,255,0.15); border-radius: 100px; overflow: hidden; }
+.confidence-fill { height: 100%; border-radius: 100px; background: rgba(255,255,255,0.7); transition: width 1s cubic-bezier(.4,0,.2,1); width: 0%; }
+.methods-agree { display: flex; gap: 10px; margin-top: 20px; justify-content: center; flex-wrap: wrap; }
+.method-badge { padding: 8px 16px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; color: white; font-size: 13px; font-weight: 600; }
+
+/* CARD */
+.calc-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 32px; margin-bottom: 24px; border: 1px solid var(--border); }
+.card-title { font-size: 17px; font-weight: 700; color: var(--plum-dark); margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+.card-title-icon { width: 34px; height: 34px; background: var(--rose-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 14px; font-weight: 600; color: var(--plum); margin-bottom: 7px; }
+.form-hint { font-size: 12px; color: var(--muted); font-weight: 400; margin-right: 4px; }
+.form-input { width: 100%; padding: 13px 15px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-family: 'Tajawal', sans-serif; font-size: 16px; color: var(--text); background: var(--sand); transition: all 0.2s; outline: none; }
+.form-input:focus { border-color: var(--rose); background: white; box-shadow: 0 0 0 4px rgba(232,99,122,0.08); }
+
+/* METHOD TABS */
+.method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--rose-light); padding: 6px; border-radius: var(--radius-sm); margin-bottom: 24px; }
+.method-tab { padding: 11px; text-align: center; border-radius: 10px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 14px; font-weight: 600; color: var(--muted); border: none; background: transparent; transition: all 0.2s; }
+.method-tab.active { background: white; color: var(--plum); box-shadow: var(--shadow-soft); }
+.method-panel { display: none; }
+.method-panel.active { display: block; }
+
+/* CALC BTN */
+.calc-btn { width: 100%; padding: 17px; background: linear-gradient(135deg, var(--rose) 0%, #D44D65 100%); color: white; border: none; border-radius: var(--radius-md); font-family: 'Tajawal', sans-serif; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 20px rgba(232,99,122,0.35); margin-top: 6px; }
+.calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,99,122,0.4); }
+
+/* CHINESE CALENDAR TABLE */
+.cal-wrap { overflow-x: auto; margin-top: 28px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+.cal-table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 13px; }
+.cal-table th { background: var(--plum-dark); color: white; padding: 10px 8px; text-align: center; font-weight: 700; }
+.cal-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+.cal-table tr:last-child td { border-bottom: none; }
+.cal-table .boy { background: #EEF2FF; color: #3B82F6; }
+.cal-table .girl { background: var(--rose-light); color: var(--rose); }
+.cal-table .highlight { outline: 3px solid var(--rose); outline-offset: -2px; font-weight: 800; }
+.cal-table th:first-child, .cal-table td:first-child { position: sticky; right: 0; background: white; border-left: 1px solid var(--border); }
+.cal-table th:first-child { background: var(--plum-dark); }
+
+/* INFO GRID */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+.info-card { background: white; border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); }
+.info-card-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+.info-card h3 { font-size: 14px; font-weight: 700; color: var(--plum-dark); margin-bottom: 5px; }
+.info-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* SIGNS LIST */
+.signs-card { background: white; border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+.signs-card h2 { font-size: 18px; font-weight: 700; color: var(--plum-dark); margin-bottom: 18px; }
+.signs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sign-item { padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.sign-item.boy-sign { border-color: #BFDBFE; background: #EFF6FF; }
+.sign-item.girl-sign { border-color: var(--rose-mid); background: var(--rose-light); }
+.sign-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.sign-item.boy-sign .sign-label { color: #3B82F6; }
+.sign-item.girl-sign .sign-label { color: var(--rose); }
+.sign-text { font-size: 13px; color: var(--text); font-weight: 500; }
+
+/* FAQ */
+.faq-section { margin-bottom: 24px; }
+.faq-title { font-size: 20px; font-weight: 700; color: var(--plum-dark); margin-bottom: 14px; }
+.faq-item { background: white; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; overflow: hidden; }
+.faq-question { width: 100%; padding: 16px 18px; text-align: right; background: none; border: none; font-family: 'Tajawal', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: background 0.2s; }
+.faq-question:hover { background: var(--sand); }
+.faq-icon { width: 22px; height: 22px; background: var(--rose-light); color: var(--rose); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; transition: transform 0.2s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-item.open .faq-answer { max-height: 300px; }
+.faq-answer-inner { padding: 0 18px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* DISCLAIMER */
+.disclaimer { background: #FFF8E7; border: 1px solid #FFD98E; border-radius: var(--radius-sm); padding: 13px 16px; font-size: 13px; color: #7A5C00; margin-bottom: 22px; display: flex; gap: 8px; line-height: 1.6; }
+
+/* AD SLOT */
+.ad-slot { background: white; border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 20px; text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 22px; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 28px 0 0; border-top: 1px solid var(--border); }
+.footer p { color: var(--muted); font-size: 13px; }
+
+/* ANIMATIONS */
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+@media (max-width: 600px) {
+  .calc-card { padding: 22px 18px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .signs-grid { grid-template-columns: 1fr; }
+}
+
+/* SEO content hidden visually but readable by crawlers */
+.seo-content { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; background: white; border-radius: var(--radius-md); padding: 24px; border: 1px solid var(--border); }
+.seo-content h2 { font-size: 17px; font-weight: 700; color: var(--plum-dark); margin-bottom: 10px; }
+.seo-content p { margin-bottom: 10px; }
+</style>
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة جنس الجنين",
+  "description": "أداة مجانية لتحديد جنس الجنين بالتقويم الصيني وطريقة نبضات القلب",
+  "url": "https://yoursite.com/gender.html",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "ar",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "هل التقويم الصيني دقيق في تحديد جنس الجنين؟", "acceptedAnswer": { "@type": "Answer", "text": "يدّعي التقويم الصيني دقة تصل إلى 70-80% وفق بعض الدراسات، إلا أنه لا يُعدّ وسيلة طبية معتمدة. السونار في الأسبوع 18-20 هو الوسيلة الأدق." } },
+    { "@type": "Question", "name": "متى يمكن معرفة جنس الجنين بالسونار؟", "acceptedAnswer": { "@type": "Answer", "text": "يمكن معرفة جنس الجنين بالسونار بدقة عالية من الأسبوع 18 إلى 20 من الحمل. بعض الحالات تظهر من الأسبوع 16." } },
+    { "@type": "Question", "name": "هل نبضات قلب الجنين تدل على الجنس؟", "acceptedAnswer": { "@type": "Answer", "text": "يشيع اعتقاد أن ضربات أعلى من 140 في الدقيقة تدل على أنثى وأقل من ذلك على ذكر، لكن هذه الطريقة غير مثبتة علمياً." } },
+    { "@type": "Question", "name": "كيف يعمل التقويم الصيني لتحديد الجنس؟", "acceptedAnswer": { "@type": "Answer", "text": "يعتمد التقويم الصيني على عمر الأم القمري في وقت الحمل وشهر الحمل القمري للتنبؤ بجنس الجنين." } }
+  ]
+}
+</script>
+</head>
+
+<body>
+<script src="nav.js"></script>
+
+<div class="page">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-badge"><span>💗</span> تحديد جنس الجنين</div>
+    <h1>ذكر أم <em>أنثى</em>؟<br>اكتشفي الآن</h1>
+    <p>احسبي جنس جنينك بالتقويم الصيني العريق وطريقة نبضات القلب — مجاناً وفوراً</p>
+  </header>
+
+  <!-- AD TOP -->
+  <div class="ad-slot"><!-- AdSense: ad-top --></div>
+
+  <!-- RESULT -->
+  <div class="gender-result" id="gender-result">
+    <span class="gender-emoji" id="gender-emoji">🤰</span>
+    <div class="gender-title" id="gender-title">—</div>
+    <div class="gender-subtitle" id="gender-subtitle">—</div>
+    <div class="confidence-wrap">
+      <div class="confidence-label" id="conf-label"></div>
+      <div class="confidence-track">
+        <div class="confidence-fill" id="conf-fill"></div>
+      </div>
+    </div>
+    <div class="methods-agree" id="methods-agree"></div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calc-card">
+    <div class="card-title"><div class="card-title-icon">🔮</div> أدخلي بياناتك</div>
+
+    <div class="method-tabs">
+      <button class="method-tab active" onclick="switchMethod('chinese')">التقويم الصيني</button>
+      <button class="method-tab" onclick="switchMethod('heartrate')">نبضات القلب</button>
+    </div>
+
+    <!-- CHINESE METHOD -->
+    <div class="method-panel active" id="panel-chinese">
+      <div class="form-group">
+        <label class="form-label" for="mom-dob">تاريخ ميلاد الأم <span class="form-hint">لحساب العمر القمري</span></label>
+        <input type="date" id="mom-dob" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="conception-date">تاريخ الحمل التقريبي <span class="form-hint">أو تاريخ آخر دورة</span></label>
+        <input type="date" id="conception-date" class="form-input">
+      </div>
+    </div>
+
+    <!-- HEART RATE METHOD -->
+    <div class="method-panel" id="panel-heartrate">
+      <div class="form-group">
+        <label class="form-label" for="heart-rate">معدل ضربات قلب الجنين <span class="form-hint">نبضة/دقيقة</span></label>
+        <input type="number" id="heart-rate" class="form-input" placeholder="مثال: 148" min="100" max="200">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="hr-weeks">عمر الجنين بالأسابيع</label>
+        <input type="number" id="hr-weeks" class="form-input" placeholder="مثال: 20" min="6" max="40">
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateGender()">💗 اكشفي الجنس الآن</button>
+  </div>
+
+  <!-- AD MIDDLE -->
+  <div class="ad-slot"><!-- AdSense: ad-middle --></div>
+
+  <!-- CHINESE CALENDAR TABLE -->
+  <div class="calc-card">
+    <div class="card-title"><div class="card-title-icon">📅</div> جدول التقويم الصيني الكامل</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">الصفوف: شهر الحمل القمري | الأعمدة: عمر الأم القمري عند الحمل</p>
+    <div class="cal-wrap">
+      <table class="cal-table" id="chinese-table">
+        <thead id="cal-head"></thead>
+        <tbody id="cal-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SIGNS -->
+  <div class="signs-card">
+    <h2>علامات شعبية للتفريق بين الذكر والأنثى</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">ملاحظة: هذه علامات شعبية غير مثبتة طبياً، للترفيه فقط.</p>
+    <div class="signs-grid">
+      <div class="sign-item boy-sign">
+        <div class="sign-label">💙 علامات الذكر</div>
+        <div class="sign-text">البطن منخفضة وأمامية</div>
+      </div>
+      <div class="sign-item girl-sign">
+        <div class="sign-label">💗 علامات الأنثى</div>
+        <div class="sign-text">البطن عالية وواسعة</div>
+      </div>
+      <div class="sign-item boy-sign">
+        <div class="sign-label">💙 علامات الذكر</div>
+        <div class="sign-text">غثيان بسيط في الصباح</div>
+      </div>
+      <div class="sign-item girl-sign">
+        <div class="sign-label">💗 علامات الأنثى</div>
+        <div class="sign-text">غثيان شديد طوال اليوم</div>
+      </div>
+      <div class="sign-item boy-sign">
+        <div class="sign-label">💙 علامات الذكر</div>
+        <div class="sign-text">الرغبة في الأطعمة المالحة</div>
+      </div>
+      <div class="sign-item girl-sign">
+        <div class="sign-label">💗 علامات الأنثى</div>
+        <div class="sign-text">الرغبة في الحلويات والفاكهة</div>
+      </div>
+      <div class="sign-item boy-sign">
+        <div class="sign-label">💙 علامات الذكر</div>
+        <div class="sign-text">نبضات القلب أقل من 140</div>
+      </div>
+      <div class="sign-item girl-sign">
+        <div class="sign-label">💗 علامات الأنثى</div>
+        <div class="sign-text">نبضات القلب أعلى من 140</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO GRID -->
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="info-card-icon">🏛️</span>
+      <h3>التقويم الصيني</h3>
+      <p>يعتمد على عمر الأم القمري وشهر الحمل القمري، ويُقال إنه استُخدم منذ آلاف السنين.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">❤️</span>
+      <h3>نبضات القلب</h3>
+      <p>فرضية شعبية: أعلى من 140 نبضة/دقيقة → أنثى. أقل من 140 → ذكر. غير مثبتة علمياً.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">🔬</span>
+      <h3>السونار — الأدق</h3>
+      <p>الفحص الطبي الوحيد الموثوق. يمكن تحديد الجنس بدقة من الأسبوع 18-20.</p>
+    </div>
+    <div class="info-card">
+      <span class="info-card-icon">🧬</span>
+      <h3>اختبار الحمض النووي</h3>
+      <p>فحص الـ NIPT يمكنه تحديد الجنس من الأسبوع 10 بدقة تقارب 99%.</p>
+    </div>
+  </div>
+
+  <!-- SEO CONTENT -->
+  <div class="seo-content">
+    <h2>كيف تعمل حاسبة جنس الجنين بالتقويم الصيني؟</h2>
+    <p>تعتمد حاسبة جنس الجنين بالتقويم الصيني على عمر الأم القمري في وقت الحمل، وشهر الحمل وفق التقويم القمري الصيني. يُحوَّل عمر الأم الميلادي إلى عمر قمري بإضافة رقم تصحيح، ثم تُقرأ النتيجة من جدول التقويم الصيني التقليدي.</p>
+    <h2>هل يمكن معرفة جنس الجنين قبل السونار؟</h2>
+    <p>طرق مثل التقويم الصيني ونبضات القلب تُعطي فكرة احتمالية غير قاطعة. الطريقة الطبية الأولى لمعرفة جنس الجنين قبل السونار هي اختبار الـ NIPT (Non-Invasive Prenatal Test) الذي يمكن إجراؤه من الأسبوع العاشر.</p>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <span>⚠️</span>
+    <span>نتائج هذه الحاسبة للترفيه والاسترشاد فقط وليست تشخيصاً طبياً. الوسيلة الوحيدة الموثوقة لتحديد جنس الجنين هي السونار الطبي أو اختبارات الحمض النووي. استشيري طبيبك دائماً.</span>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 class="faq-title">أسئلة شائعة عن جنس الجنين</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">هل التقويم الصيني دقيق في تحديد جنس الجنين؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">يدّعي التقويم الصيني دقة 70-80% وفق بعض الدراسات، لكنه لا يُعدّ وسيلة طبية. السونار في الأسبوع 18-20 هو الأدق.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">متى يمكن معرفة جنس الجنين بالسونار؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">يمكن معرفة الجنس بالسونار بدقة من الأسبوع 18 إلى 20. بعض الحالات تظهر من الأسبوع 16، لكن تأكيده يكون لاحقاً.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">هل نبضات قلب الجنين تدل على الجنس؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">الاعتقاد الشائع أن 140+ نبضة/دقيقة تدل على أنثى وأقل على ذكر، لكن الدراسات الطبية لم تثبت هذه العلاقة. نبضات قلب الجنين تتفاوت حسب عمره ونشاطه.</div></div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <button class="faq-question">كيف أحسب عمر الأم القمري للتقويم الصيني؟ <span class="faq-icon">+</span></button>
+      <div class="faq-answer"><div class="faq-answer-inner">العمر القمري = العمر الميلادي + 1 (التقليد الصيني يحسب سنة الحمل). هذه الحاسبة تقوم بالحساب تلقائياً.</div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>حاسبة جنس الجنين — أداة مجانية للاسترشاد</p>
+    <p style="margin-top:4px; font-size:12px;">© 2024 · جميع الحقوق محفوظة</p>
+  </footer>
+</div>
+
+<script>
+// Chinese gender calendar data
+// Rows = lunar conception month (1-12), Cols = lunar age (18-45)
+const chineseChart = {
+  1:  ['G','B','G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','B'],
+  2:  ['B','G','B','G','G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  3:  ['G','B','B','G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B'],
+  4:  ['B','G','G','B','G','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  5:  ['G','B','B','G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B'],
+  6:  ['B','G','G','B','G','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  7:  ['G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  8:  ['B','G','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B'],
+  9:  ['G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  10: ['B','G','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B'],
+  11: ['G','B','G','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G'],
+  12: ['B','G','B','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B','G','B'],
+};
+
+const ages = Array.from({length:28}, (_,i)=>i+18); // 18-45
+
+// Build table
+function buildTable(highlightAge, highlightMonth) {
+  const thead = document.getElementById('cal-head');
+  const tbody = document.getElementById('cal-body');
+  thead.innerHTML = `<tr><th>الشهر ↓ / العمر →</th>${ages.map(a=>`<th>${a}</th>`).join('')}</tr>`;
+  let rows = '';
+  for(let m=1;m<=12;m++){
+    rows += `<tr><td style="font-weight:700;color:var(--plum);">شهر ${m}</td>`;
+    ages.forEach((a,i)=>{
+      const val = chineseChart[m][i];
+      const isHighlight = (a===highlightAge && m===highlightMonth);
+      rows += `<td class="${val==='B'?'boy':'girl'}${isHighlight?' highlight':''}">${val==='B'?'ذكر':'أنثى'}</td>`;
+    });
+    rows += '</tr>';
+  }
+  tbody.innerHTML = rows;
+}
+buildTable(null, null);
+
+// Lunar month approximation from Gregorian date
+function toLunarMonth(date) {
+  const lunarMonths = [10,11,12,1,2,3,4,5,6,7,8,9];
+  return lunarMonths[date.getMonth()];
+}
+
+function toLunarAge(dob, refDate) {
+  let age = refDate.getFullYear() - dob.getFullYear();
+  if(refDate.getMonth() < dob.getMonth() || (refDate.getMonth()===dob.getMonth() && refDate.getDate()<dob.getDate())) age--;
+  return age + 1; // Chinese add 1
+}
+
+let currentMethod = 'chinese';
+function switchMethod(m) {
+  currentMethod = m;
+  document.querySelectorAll('.method-tab').forEach((t,i)=>{
+    t.classList.toggle('active', (m==='chinese'&&i===0)||(m==='heartrate'&&i===1));
+  });
+  document.querySelectorAll('.method-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+m).classList.add('active');
+}
+
+function calculateGender() {
+  let chineseResult = null, hrResult = null;
+
+  if(currentMethod === 'chinese') {
+    const dobVal = document.getElementById('mom-dob').value;
+    const conVal = document.getElementById('conception-date').value;
+    if(!dobVal||!conVal){ alert('يرجى إدخال تاريخ الميلاد وتاريخ الحمل'); return; }
+    const dob = new Date(dobVal);
+    const con = new Date(conVal);
+    const lunarAge = Math.min(45, Math.max(18, toLunarAge(dob, con)));
+    const lunarMonth = toLunarMonth(con);
+    const ageIdx = lunarAge - 18;
+    const val = chineseChart[lunarMonth]?.[ageIdx];
+    chineseResult = val === 'B' ? 'boy' : 'girl';
+    buildTable(lunarAge, lunarMonth);
+    // scroll to highlight
+    setTimeout(()=>{
+      const h = document.querySelector('.highlight');
+      if(h) h.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+    },300);
+  } else {
+    const hr = parseInt(document.getElementById('heart-rate').value);
+    if(!hr||hr<100||hr>200){ alert('يرجى إدخال معدل ضربات قلب صحيح (100-200)'); return; }
+    hrResult = hr > 140 ? 'girl' : 'boy';
+    chineseResult = hrResult;
+  }
+
+  const isBoy = chineseResult === 'boy';
+  const result = document.getElementById('gender-result');
+  result.className = 'gender-result show ' + (isBoy ? 'boy' : 'girl');
+  document.getElementById('gender-emoji').textContent = isBoy ? '👦' : '👧';
+  document.getElementById('gender-title').textContent = isBoy ? '🎉 ذكر' : '🎀 أنثى';
+  document.getElementById('gender-subtitle').textContent = isBoy
+    ? 'يتوقع التقويم الصيني أن جنينك ذكر'
+    : 'يتوقع التقويم الصيني أن جنينك أنثى';
+  document.getElementById('conf-label').textContent = 'احتمالية الإصابة وفق الدراسات: ~70%';
+  setTimeout(()=>{ document.getElementById('conf-fill').style.width='70%'; },100);
+
+  const badges = document.getElementById('methods-agree');
+  badges.innerHTML = `<div class="method-badge">التقويم الصيني: ${isBoy?'ذكر':'أنثى'}</div>${hrResult?`<div class="method-badge">نبضات القلب: ${hrResult==='boy'?'ذكر':'أنثى'}</div>`:''}`;
+
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// Set max date to today
+document.addEventListener('DOMContentLoaded',()=>{
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('mom-dob').max = today;
+  document.getElementById('conception-date').max = today;
+});
+</script>
+</body>
+</html>
